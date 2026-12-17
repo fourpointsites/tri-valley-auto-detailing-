@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tri Valley Auto Detailing</title>
+<meta name="claude:search" content="Website for Tri Valley Auto Detailing, a car detailing business. Has a before and after paint slider, three detailing packages with prices, add-ons, a price estimator that adds up vehicle size and extras, service areas and a quote request. Looks clean and glossy in deep teal and water blue. Also known as a car wash and ceramic coating landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f6f7; --surface:#ffffff; --ink:#0f2a33; --muted:#52707a; --line:#d5e2e6;
+  --accent:#0b6e8a; --on-accent:#ffffff; --hl:#e8a317;
+  --display:'Archivo',Impact,'Arial Black',sans-serif;
+  --body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0a1a20;--surface:#11262e;--ink:#e8f3f6;--muted:#9fbac3;--line:#21404a;--accent:#3fb0d2;--on-accent:#06222b;}
+}
+:root[data-theme="dark"]{--bg:#0a1a20;--surface:#11262e;--ink:#e8f3f6;--muted:#9fbac3;--line:#21404a;--accent:#3fb0d2;--on-accent:#06222b;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}
+.logo{font:800 20px var(--display);font-stretch:112%;letter-spacing:-.01em}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-weight:600;font-size:15px}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;text-decoration-thickness:2px}
+.hero{padding:36px 0 60px;display:grid;gap:30px}
+.hero h1{font:900 clamp(40px,8.5vw,84px)/.98 var(--display);font-stretch:118%;margin:0;letter-spacing:-.02em}
+.hero p{max-width:50ch;color:var(--muted);margin:0}
+.ba{position:relative;height:clamp(200px,38vw,340px);border-radius:20px;overflow:hidden;border:1px solid var(--line);--p:50%}
+.layer{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px;font:700 14px var(--body)}
+.dirty{background:
+  radial-gradient(circle at 18% 30%,rgba(60,40,20,.55) 0 3px,transparent 4px),
+  radial-gradient(circle at 42% 62%,rgba(60,40,20,.5) 0 5px,transparent 6px),
+  radial-gradient(circle at 70% 25%,rgba(60,40,20,.5) 0 4px,transparent 5px),
+  radial-gradient(circle at 85% 70%,rgba(60,40,20,.5) 0 6px,transparent 7px),
+  linear-gradient(160deg,#8a8068,#6d6552 60%,#5a5242);color:#f4ecd8}
+.clean{background:
+  linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 38%,transparent 46%),
+  linear-gradient(160deg,#2f9fc4,#0b6e8a 55%,#073f52);color:#fff;
+  clip-path:inset(0 0 0 var(--p));justify-content:flex-end}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.bar{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.knob{position:absolute;top:50%;left:var(--p);width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#fff;color:#0f2a33;display:grid;place-items:center;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
+.ba:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:14px 26px;font:700 16px var(--body);cursor:pointer;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(28px,5vw,42px)/1.05 var(--display);font-stretch:112%;margin:0 0 26px;letter-spacing:-.015em}
+.pk{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card.feat{border:2px solid var(--accent)}
+.card h3{font:800 22px var(--display);margin:0 0 4px}
+.price{font:800 34px var(--display);margin:6px 0 10px}
+.price small{font:500 15px var(--body);color:var(--muted)}
+.card ul{margin:0;padding-left:20px;color:var(--muted)}
+.tag{display:inline-block;background:var(--hl);color:#2a1d00;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.est{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:14px}
+input[type=text],input[type=tel],select{display:block;width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:500;margin-bottom:10px}
+.chk input{width:20px;height:20px;accent-color:var(--accent)}
+.total{font:900 44px var(--display);margin:4px 0}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin:0 0 8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#ffb4ab}}
+:root[data-theme="dark"] .err{color:#ffb4ab}
+#done[hidden]{display:none}
+.areas{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.areas li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 16px;font-weight:600}
+footer{padding:34px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:520px){nav a{margin-left:12px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="logo">Tri Valley Auto Detailing</div>
+  <nav><a href="#packages">Packages</a><a href="#quote">Get a quote</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1>Your car, back to showroom shine.</h1>
+  <p>Hand washing, interior deep cleaning, paint correction and ceramic coating, done by people who care about the details. Drag the slider to see the difference.</p>
+  <div class="ba" id="ba" role="group" aria-label="Before and after paint comparison">
+    <div class="layer dirty">Before: road film and swirl marks</div>
+    <div class="layer clean">After: deep, glossy color</div>
+    <div class="bar"></div><div class="knob" aria-hidden="true">&lt;&gt;</div>
+    <input id="range" type="range" min="4" max="96" value="50" aria-label="Reveal before and after">
+  </div>
+  <div><a class="btn" href="#quote">Get a free quote</a></div>
+</div>
+
+<section id="packages">
+  <h2>Detailing packages</h2>
+  <div class="pk">
+    <div class="card">
+      <h3>Express Refresh</h3>
+      <div class="price">$75 <small>sedan</small></div>
+      <ul><li>Hand wash and dry</li><li>Wheels and tires cleaned</li><li>Interior vacuum and wipe-down</li><li>Windows inside and out</li></ul>
+    </div>
+    <div class="card feat">
+      <span class="tag">Most popular</span>
+      <h3>Full Detail</h3>
+      <div class="price">$225 <small>sedan</small></div>
+      <ul><li>Everything in Express</li><li>Clay bar and hand wax</li><li>Seats shampooed or leather conditioned</li><li>Carpets and mats deep cleaned</li></ul>
+    </div>
+    <div class="card">
+      <h3>Ceramic Coating</h3>
+      <div class="price">$650 <small>sedan</small></div>
+      <ul><li>Full Detail included</li><li>Single-stage paint polish</li><li>Ceramic coating on paint</li><li>Protection that lasts for years</li></ul>
+    </div>
+  </div>
+  <p style="color:var(--muted);margin-top:18px">SUVs add $25 and trucks or vans add $40 to each package.</p>
+</section>
+
+<section id="quote">
+  <h2>Estimate your price</h2>
+  <div class="est">
+    <div class="card">
+      <label>Package
+        <select id="pkg"><option value="75">Express Refresh</option><option value="225" selected>Full Detail</option><option value="650">Ceramic Coating</option></select>
+      </label>
+      <label>Vehicle
+        <select id="veh"><option value="0">Sedan or coupe</option><option value="25">SUV or crossover</option><option value="40">Truck or van</option></select>
+      </label>
+      <div class="chk"><input type="checkbox" id="a1" value="40"><label for="a1" style="margin:0">Pet hair removal (+$40)</label></div>
+      <div class="chk"><input type="checkbox" id="a2" value="60"><label for="a2" style="margin:0">Headlight restoration (+$60)</label></div>
+      <div class="chk"><input type="checkbox" id="a3" value="50"><label for="a3" style="margin:0">Engine bay clean (+$50)</label></div>
+      <div class="chk"><input type="checkbox" id="a4" value="45"><label for="a4" style="margin:0">Odor treatment (+$45)</label></div>
+      <p style="margin:14px 0 0;color:var(--muted)">Estimated total</p>
+      <div class="total" id="total">$225</div>
+    </div>
+    <div class="card">
+      <div id="formbox">
+        <label>Your name<input type="text" id="name" autocomplete="name"></label>
+        <label>Phone number<input type="tel" id="phone" autocomplete="tel"></label>
+        <label>Car make and model<input type="text" id="car" placeholder="Example: Honda CR-V"></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" id="send" type="button">Request this quote</button>
+      </div>
+      <div id="done" hidden>
+        <h3 style="font:800 24px var(--display);margin:0 0 8px">Quote request ready</h3>
+        <p id="summary"></p>
+        <p>Call or text us to confirm your date. Final price depends on your vehicle’s condition.</p>
+        <a class="btn" href="tel:5550100456">Call (555) 010-0456</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="areas">
+  <h2>Where we work</h2>
+  <ul class="areas">
+    <li>Pleasanton</li><li>Dublin</li><li>Livermore</li><li>San Ramon</li><li>Danville</li><li>Alamo</li>
+  </ul>
+  <p style="color:var(--muted)">Open Monday to Saturday, 8 AM – 6 PM. Call to ask about your neighborhood.</p>
+</section>
+</main>
+
+<footer>© Tri Valley Auto Detailing. All rights reserved.</footer>
+</div>
+
+<script>
+(function(){
+  var ba=document.getElementById('ba'),r=document.getElementById('range');
+  function setP(){ba.style.setProperty('--p',r.value+'%')}
+  r.addEventListener('input',setP);setP();
+
+  var pkg=document.getElementById('pkg'),veh=document.getElementById('veh');
+  var adds=['a1','a2','a3','a4'].map(function(i){return document.getElementById(i)});
+  function calc(){
+    var t=+pkg.value+ +veh.value;
+    adds.forEach(function(a){if(a.checked)t+=+a.value});
+    document.getElementById('total').textContent='$'+t;
+    return t;
+  }
+  [pkg,veh].concat(adds).forEach(function(el){el.addEventListener('change',calc)});
+  calc();
+
+  document.getElementById('send').addEventListener('click',function(){
+    var n=document.getElementById('name').value.trim();
+    var p=document.getElementById('phone').value.trim();
+    var c=document.getElementById('car').value.trim();
+    var e=document.getElementById('err');
+    if(!n||!p||!c){e.textContent='Add your name, phone number and vehicle to continue.';return;}
+    e.textContent='';
+    var extras=adds.filter(function(a){return a.checked}).length;
+    document.getElementById('summary').textContent=n+', you asked about the '+pkg.options[pkg.selectedIndex].text+' for your '+c+' with '+extras+' extra'+(extras===1?'':'s')+'. Estimated total: $'+calc()+'.';
+    document.getElementById('formbox').hidden=true;
+    document.getElementById('done').hidden=false;
+  });
+})();
+</script>
+</body>
+</html>
